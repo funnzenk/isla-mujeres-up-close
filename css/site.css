@@ -1,0 +1,519 @@
+/* =====================================================================
+   site.css: shared styles for EVERY page on the site
+
+   Sections
+   1. Variables (colors and fonts)    8. Tables
+   2. Base                            9. Callouts
+   3. Nav                            10. Guide cards
+   4. Buttons                        11. Photos (single, row, gallery)
+   5. Article text                   12. Lightbox (the enlarged-photo viewer)
+   6. Quick-facts box                13. Mock airfare lookup
+   7. Two-column guide layout        14. Utilities
+   ===================================================================== */
+
+    
+
+/* ---------- 1. Variables: Playa Norte Dusk palette ---------- */
+:root {
+  --teal: #0E3B43;
+  --sage: #7FB8A4;
+  --cream: #F2ECDD;
+  --sand: #E8D9B8;
+  --coral: #E86A4C;
+  --coral-label: #082B31; /* text on coral buttons; passes 4.5:1 */
+
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--teal); /* also the fallback while the hero photo loads */
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  clip-path: inset(50%);
+  padding: .75rem 1rem;
+  background: var(--cream);
+  color: var(--teal);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.skip-link:focus-visible {
+  clip-path: none;
+}
+
+/* One keyboard-focus style for the whole site */
+:focus-visible {
+  outline: 3px solid var(--sand);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. Nav ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1rem, 5vw, 3rem);
+}
+.nav__brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav__links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav__links a { color: var(--cream); text-decoration: none; padding: .5rem 0; }
+.nav__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* On text pages the nav lines up with the article column.
+   (The home page has no .page class, so its nav stays full width.) */
+.page .nav {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 5vw, 2rem);
+}
+
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: .85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.btn--primary { background: var(--coral); color: var(--coral-label); }
+.btn--primary:hover { background: #f07e63; }
+.btn--ghost { border-color: var(--cream); color: var(--cream); }
+.btn--ghost:hover { background: rgba(242, 236, 221, .15); }
+
+
+/* ---------- 5. Article text (guides and the Plan page) ---------- */
+.article {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 5vw, 2rem) 4rem;
+}
+
+.article h1,
+.article h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+}
+.article h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 2rem 0 .75rem; }
+.article h2 { font-size: clamp(1.5rem, 3.5vw, 1.875rem); margin: 0 0 .75rem; }
+
+.lede { font-size: 1.2rem; color: var(--cream); margin: 0 0 2rem; }
+.article__header .lede { max-width: 44rem; } /* comfortable line length */
+
+/* ---------- About page ---------- */
+.about-intro {
+  display: flow-root;
+}
+.about-intro__photo {
+  float: right;
+  width: min(42%, 24rem);
+  margin: 0 0 1rem 2rem;
+}
+.about-intro__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.about-intro__photo figcaption {
+  margin-top: .5rem;
+  font-size: .9rem;
+  line-height: 1.4;
+  color: var(--sand);
+}
+
+@media (max-width: 42rem) {
+  .about-intro__photo {
+    float: none;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 0 1.5rem;
+  }
+}
+
+.article section { margin-top: 3rem; }
+
+.crumb { margin: 1.5rem 0 0; font-size: .95rem; }
+
+.page--when-to-go .article__header {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 5vw, 2rem);
+  border-radius: 1rem;
+  background: url("../images/play_norte.jpg") center 62% / cover no-repeat;
+  box-shadow: 0 1.5rem 2.5rem rgba(0, 0, 0, .18);
+}
+.page--when-to-go .article__header > * { position: relative; z-index: 1; }
+
+/* Links inside paragraphs and lists only, so cards and buttons stay out of it */
+.article p a,
+.article li a { color: var(--sand); text-underline-offset: 3px; }
+.article p a:hover,
+.article li a:hover { color: #fff; }
+
+.article ul { padding-left: 1.25rem; }
+.article li { margin-bottom: .5rem; }
+
+.guides__all { margin: 1.5rem 0 0; }
+.guides__all a { color: var(--sand); text-underline-offset: 3px; }
+.guides__all a:hover { color: #fff; }
+
+.footer {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 5vw, 2rem);
+  border-top: 1px solid rgba(242, 236, 221, .14);
+  color: var(--sand);
+  text-align: center;
+  font-size: .9rem;
+}
+
+
+/* ---------- 6. Quick-facts box ---------- */
+.quickfacts {
+  background: rgba(255, 255, 255, .06);
+  border-left: 4px solid var(--coral);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+}
+.quickfacts h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.quickfacts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+.quickfacts dt { font-size: .9rem; color: var(--sand); }
+.quickfacts dd { margin: .15rem 0 0; font-size: 1.15rem; font-weight: 600; }
+
+
+/* ---------- 7. Two-column guide layout: content + sticky quick facts ---------- */
+/* Markup: <div class="layout"> <aside class="quickfacts sidebar"> + <div class="layout__main"> */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "side" "main"; /* phones: quick facts on top */
+  gap: 2rem;
+}
+.layout__main { grid-area: main; min-width: 0; }
+.layout__main > section:first-child { margin-top: 0; }
+.sidebar { grid-area: side; align-self: start; }
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-areas: "main side";
+    gap: 3rem;
+  }
+  .sidebar { position: sticky; top: 1.5rem; }
+  .sidebar dl { grid-template-columns: 1fr; }
+}
+
+
+/* ---------- 8. Tables ---------- */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+.article table { width: 100%; border-collapse: collapse; min-width: 28rem; }
+.article th,
+.article td {
+  text-align: left;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid rgba(242, 236, 221, .18);
+  vertical-align: top;
+}
+.article thead th {
+  color: var(--sand);
+  font-size: .9rem;
+  border-bottom-color: rgba(242, 236, 221, .4);
+}
+.article tbody th { font-weight: 600; color: #fff; }
+
+/* Add class="table--months" to a table whose 2nd column is month ranges */
+.table--months td:nth-child(2) { white-space: nowrap; }
+
+
+/* ---------- 9. Callouts ---------- */
+.tip {
+  background: rgba(255, 255, 255, .06);
+  border-left: 4px solid var(--sage);
+  border-radius: 8px;
+  padding: .9rem 1.1rem;
+}
+.verified { font-size: .95rem; color: var(--sand); }
+
+
+/* ---------- 10. Guide cards ---------- */
+/* Markup: <div class="cards"> <article class="card"> ... </article> </div>
+   The whole card is clickable through the stretched link on .card__link. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(242, 236, 221, .14);
+  border-top: 4px solid var(--coral);
+  border-radius: 8px;
+}
+.card:hover { background: rgba(255, 255, 255, .1); }
+.page--about .card:hover { background: rgba(255, 255, 255, .06); }
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem;
+  padding-top: .25rem;
+}
+.about-highlights article {
+  border-top: 2px solid var(--sage);
+  padding-top: .75rem;
+}
+.about-highlights h3 {
+  margin: 0 0 .35rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #fff;
+}
+.about-highlights p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.card__category {
+  margin: 0;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #fff;
+}
+.card__desc { margin: 0; flex: 1; line-height: 1.5; color: var(--cream); }
+.card__cta { margin-top: .25rem; font-weight: 600; color: var(--sand); }
+
+.card__link { color: var(--cream); text-decoration: none; }
+.card__link::after { content: ""; position: absolute; inset: 0; } /* stretches the link over the card */
+.card__link:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.card__link:focus-visible { outline: none; }
+.card:has(.card__link:focus-visible) { outline: 3px solid var(--sand); outline-offset: 3px; }
+
+
+/* ---------- 11. Photos ---------- */
+/* Three patterns, one look. Every photo is a link to its large version
+   (data-lightbox), so it still works if JavaScript fails. See gallery-demo.html. */
+
+/* 11a. Single photo with caption */
+.photo { margin: 2rem 0; }
+.photo figcaption,
+.gallery figcaption {
+  margin-top: .5rem;
+  font-size: .9rem;
+  line-height: 1.4;
+  color: var(--sand);
+}
+.photo a,
+.gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+.photo img,
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .25s ease;
+}
+.photo a:hover img,
+.gallery a:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  .photo img, .gallery img { transition: none; }
+}
+
+/* 11b. Row of 2-3 photos side by side: <div class="photo-row"> + figures */
+.photo-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.photo-row .photo { margin: 0; }
+.photo-row img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* 11c. Gallery grid: <div class="gallery" data-gallery> + figures.
+   Works with 1 photo or 20. All thumbnails are cropped to the same shape. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.gallery figure { margin: 0; }
+.gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery > :only-child { max-width: 28rem; } /* a lone photo doesn't stretch across the page */
+
+
+/* ---------- 12. Lightbox ---------- */
+/* lightbox.js builds the <dialog class="lightbox"> and adds it to the page. */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+}
+.lightbox::backdrop { background: rgba(8, 43, 49, .95); }
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 1rem;
+}
+.lightbox__figure { margin: 0; max-width: 100%; max-height: 100%; }
+.lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 8rem);   /* fallback */
+  max-height: calc(100dvh - 8rem);  /* phones with moving address bars */
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;              /* never crops the enlarged photo */
+  border-radius: 4px;
+}
+.lightbox__caption {
+  margin-top: .75rem;
+  text-align: center;
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.lightbox__caption:empty { display: none; }
+
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(242, 236, 221, .15);
+  color: var(--cream);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox__btn:hover { background: rgba(242, 236, 221, .3); }
+.lightbox__btn[hidden] { display: none; }
+.lightbox__close { top: .75rem; right: .75rem; }
+.lightbox__prev  { left: .75rem;  top: 50%; transform: translateY(-50%); }
+.lightbox__next  { right: .75rem; top: 50%; transform: translateY(-50%); }
+
+body.lightbox-open { overflow: hidden; } /* stops the page scrolling behind the viewer */
+
+
+/* ---------- 13. Mock airfare lookup ---------- */
+.airfare-tool {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(242, 236, 221, .14);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.airfare-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: .9rem;
+  align-items: end;
+}
+
+.airfare-form label {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  font-size: .95rem;
+  color: var(--sand);
+}
+
+.airfare-form select,
+.airfare-form input {
+  width: 100%;
+  padding: .6rem .65rem;
+  border: 1px solid rgba(242, 236, 221, .35);
+  border-radius: 6px;
+  background: rgba(8, 43, 49, .85);
+  color: var(--cream);
+  font: inherit;
+}
+
+.airfare-form .btn {
+  justify-self: start;
+}
+
+.airfare-results {
+  margin-top: 1rem;
+}
+
+
+/* ---------- 14. Utilities ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
