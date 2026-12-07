@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===================================================================
+       plan.html: trip-planning hub page
+
+       Sections
+       1. Head metadata
+       2. Global navigation
+       3. Page intro + quick facts
+       4. Mock airfare lookup
+       5. Mock hotel lookup
+       6. Guide topic cards
+       7. Mock tool scripts
+       8. Footer
+       =================================================================== -->
+
+  <!-- ---------- 1. Head metadata ---------- -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan your Isla Mujeres trip: start here</title>
+  <meta name="description" content="Planning an Isla Mujeres trip: the Cancún ferry, when to go, getting around, and where to stay.">
+  <link rel="stylesheet" href="css/site.css">
+
+</head>
+<body class="page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- ---------- 2. Global navigation ---------- -->
+  <nav class="nav" aria-label="Main">
+    <a class="nav__brand" href="index.html">Isla Mujeres</a>
+    <ul class="nav__links">
+      <li><a href="https://citw.lcc.edu/~funnec/index.html">Main</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="guides.html">Guides</a></li>
+      <li><a href="plan.html" aria-current="page">Plan</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="article" id="main-content">
+
+    <!-- ---------- 3. Page intro + quick facts ---------- -->
+    <header class="article__header">
+      <h1>Plan your trip</h1>
+      <p class="lede">Isla Mujeres is a small, beautiful island about 15-20 minutes by ferry from Cancún.</p>
+    </header>
+
+    <aside class="quickfacts" aria-labelledby="qf-title">
+      <h2 id="qf-title">Quick facts</h2>
+      <dl>
+        <div><dt>Ferry from Cancún</dt><dd>15-20 min</dd></div>
+        <div><dt>Best months</dt><dd>Nov-Apr</dd></div>
+        <div><dt>Golf cart, per day</dt><dd>~$40-100</dd></div>
+      </dl>
+    </aside>
+
+    <!-- ---------- 4. Mock airfare lookup ---------- -->
+    <section class="airfare-tool" aria-labelledby="airfare-title">
+      <h2 id="airfare-title">Mock airfare lookup</h2>
+      <p>Use this demo to estimate flight prices to Cancún (CUN), then ferry to Isla Mujeres.</p>
+
+      <form class="airfare-form" id="airfare-form">
+        <label>
+          Flying from
+          <select name="origin" id="origin">
+            <option value="DTW">Detroit (DTW)</option>
+            <option value="ORD">Chicago (ORD)</option>
+            <option value="JFK">New York (JFK)</option>
+            <option value="DFW">Dallas (DFW)</option>
+            <option value="LAX">Los Angeles (LAX)</option>
+          </select>
+        </label>
+
+        <label>
+          Travel month
+          <select name="month" id="month">
+            <option value="Jan">January</option>
+            <option value="Feb">February</option>
+            <option value="Mar">March</option>
+            <option value="Apr">April</option>
+            <option value="Nov">November</option>
+            <option value="Dec">December</option>
+          </select>
+        </label>
+
+        <label>
+          Max budget (USD)
+          <input type="number" id="budget" name="budget" min="150" step="25" value="500">
+        </label>
+
+        <button class="btn btn--primary" type="submit">Check mock fares</button>
+      </form>
+
+      <div id="airfare-results" class="airfare-results" aria-live="polite"></div>
+    </section>
+
+    <!-- ---------- 5. Mock hotel lookup ---------- -->
+    <section class="airfare-tool" aria-labelledby="hotel-title">
+      <h2 id="hotel-title">Mock hotel lookup</h2>
+      <p>Compare sample nightly rates by area and pick a place that fits your budget.</p>
+
+      <form class="airfare-form" id="hotel-form">
+        <label>
+          Area
+          <select name="area" id="hotel-area">
+            <option value="Playa Norte">Playa Norte</option>
+            <option value="Centro">Centro</option>
+            <option value="Punta Sur">Punta Sur</option>
+            <option value="Sac Bajo">Sac Bajo</option>
+          </select>
+        </label>
+
+        <label>
+          Travel month
+          <select name="month" id="hotel-month">
+            <option value="Jan">January</option>
+            <option value="Feb">February</option>
+            <option value="Mar">March</option>
+            <option value="Apr">April</option>
+            <option value="Nov">November</option>
+            <option value="Dec">December</option>
+          </select>
+        </label>
+
+        <label>
+          Max per night (USD)
+          <input type="number" id="hotel-budget" name="budget" min="50" step="10" value="180">
+        </label>
+
+        <button class="btn btn--primary" type="submit">Check mock hotels</button>
+      </form>
+
+      <div id="hotel-results" class="airfare-results" aria-live="polite"></div>
+    </section>
+
+    <!-- ---------- 6. Guide topic cards ---------- -->
+    <section class="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">Pick a topic</h2>
+
+      <div class="cards">
+
+        <article class="card">
+          <p class="card__category">When to go</p>
+          <h3 class="card__title"><a class="card__link" href="when-to-go.html">Best time to visit</a></h3>
+          <p class="card__desc">November to April is the dry, busy season.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+
+        <article class="card">
+          <p class="card__category">Beaches</p>
+          <h3 class="card__title"><a class="card__link" href="playa-norte.html">Playa Norte guide</a></h3>
+          <p class="card__desc">Calm water, white sand, and where to sit before crowds build.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+
+        <article class="card">
+          <p class="card__category">Getting around</p>
+          <h3 class="card__title"><a class="card__link" href="golf-cart-101.html">Golf Cart 101</a></h3>
+          <p class="card__desc">Carts, bikes, and taxis, and what each one costs.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+
+        <article class="card">
+          <p class="card__category">Sunrise vs. Sunset</p>
+          <h3 class="card__title"><a class="card__link" href="sunrise-vs-sunset.html">Chasing the light</a></h3>
+          <p class="card__desc">Choose the clearest sunrise or sunset spots and time your trip.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+
+      </div>
+
+      <p class="guides__all"><a href="guides.html">Browse all guides</a></p>
+    </section>
+
+  </main>
+
+  <!-- ---------- 7. Mock tool script include ---------- -->
+  <script src="js/plan-tools.js"></script>
+
+  <!-- ---------- 8. Footer ---------- -->
+  <footer class="footer">
+    <p>&copy; 2026 Isla Mujeres Up Close</p>
+  </footer>
+
+</body>
+</html>
