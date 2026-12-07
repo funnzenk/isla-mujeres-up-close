@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ===================================================================
+         index.html: homepage for Isla Mujeres travel guides
+ 
+         Sections
+         1. Head metadata
+         2. Skip link
+         3. Hero media + navigation
+         4. Hero content + actions
+         5. Quick facts strip
+         6. Featured guide cards
+         7. Footer
+         =================================================================== -->
+
+    <!-- ---------- 1. Head metadata ---------- -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isla Mujeres: firsthand guides to Playa Norte, Punta Sur, and everything between</title>
+    <meta name="description" content="Firsthand guides to Isla Mujeres, including 
+        Playa Norte, Punta Sur, and everything between. Discover the best beaches, 
+        restaurants, and activities on this beautiful island.">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/home.css">
+
+</head>
+<body>
+
+    <!-- ---------- 2. Skip link ---------- -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="hero">
+
+    <!-- ---------- 3. Hero media + navigation ---------- -->
+    <!-- Hero photo: portrait crop for phones, wide crop for larger screens.
+         No loading="lazy" here; the hero is the first thing people see. -->
+    <picture class="hero__media">
+      <source media="(max-width: 700px)" srcset="images/punta-sur-hero.jpg">
+      <img
+        src="images/punta-sur-hero.jpg"
+        alt="Calm turquoise water and sea cliff at Punta Sur with Cancun in the distance"
+        width="2000" height="1125"
+        fetchpriority="high">
+    </picture>
+  
+    <nav class="nav" aria-label="Main">
+      <a class="nav__brand" href="index.html">Isla Mujeres</a>
+      <ul class="nav__links">
+        <li><a href="https://citw.lcc.edu/~funnec/index.html">Main</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="guides.html">Guides</a></li>
+        <li><a href="plan.html">Plan</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <!-- ---------- 4. Hero content + actions ---------- -->
+    <div class="hero__content">
+      <h1 class="hero__title">The island, up close</h1>
+      <p class="hero__pitch">Firsthand guides to Playa Norte, Punta Sur, and everything between.</p>
+      <p class="hero__pitch">Real photos, real prices, and honest notes on crowds. Everything here
+        comes from time on the island, not from a brochure.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="plan.html">Start here</a>
+        <a class="btn btn--ghost" href="guides.html">All guides</a>
+      </div>
+    </div>
+
+    <!-- ---------- 5. Quick facts strip ---------- -->
+    <ul class="facts" aria-label="Quick facts">
+      <li><span class="facts__label">Ferry</span> $34-$38/Round Trip</li>
+      <li><span class="facts__label">Best Season</span> Nov-Apr</li>
+      <li><span class="facts__label">Golf cart</span> $75-150/day</li>
+    </ul>
+  
+  </header>
+ 
+  
+  <main id="main-content">
+    <!-- ---------- 6. Featured guide cards ---------- -->
+    <section class="guides" aria-labelledby="guides-title">
+      <h2 class="guides__title" id="guides-title">Start with these guides</h2>
+  
+      <div class="cards">
+  
+        <article class="card">
+          <p class="card__category">Beaches</p>
+          <h3 class="card__title"><a class="card__link" href="playa-norte.html">Playa Norte guide</a></h3>
+          <p class="card__desc">Calm water, white sand, beach clubs, and how to skip the crowds.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+  
+        <article class="card">
+          <p class="card__category">Sunrise vs. Sunset</p>
+          <h3 class="card__title"><a class="card__link" href="sunrise-vs-sunset.html">Sunrise vs. Sunset</a></h3>
+          <p class="card__desc">Where to watch each, with timing and logistics.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+  
+        <article class="card">
+          <p class="card__category">Getting around</p>
+          <h3 class="card__title"><a class="card__link" href="golf-cart-101.html">Golf Cart 101</a></h3>
+          <p class="card__desc">Renting, pricing, and the rules you need to know.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+
+        <article class="card">
+          <p class="card__category">When to go</p>
+          <h3 class="card__title"><a class="card__link" href="when-to-go.html">Best time to visit</a></h3>
+          <p class="card__desc">How weather and season change crowd levels and pricing.</p>
+          <span class="card__cta">Read guide</span>
+        </article>
+  
+      </div>
+  
+      <p class="guides__all"><a href="guides.html">Browse all guides</a></p>
+    </section>
+  </main>
+  
+    <!-- ---------- 7. Footer ---------- -->
+    <footer class="footer">
+        <p>&copy; 2026 Isla Mujeres Up Close</p>
+ 
+    </footer>
+</body>
+</html>
+    
